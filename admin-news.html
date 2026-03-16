@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Админ Новости - SEZ TURAN</title>
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+
+<script defer src="assets/js/menu.js"></script>
+<script defer src="assets/js/lang.js"></script>
+<script defer src="assets/js/admin-news.js"></script>
+</head>
+<body id="admin-news">
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo-link"><img src="assets/img/logo.svg" class="logo" alt="SEZ TURAN"></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="admin-news.html">Админ Новости</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container page">
+  <div id="admin-login" class="admin-login-form">
+    <div class="login-box">
+      <h1>Вход в админ-панель новостей</h1>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="password">Пароль администратора:</label>
+          <input type="password" id="password" name="password" required placeholder="Введите пароль">
+          <small>Пароль по умолчанию: admin123</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-panel" class="admin-panel" style="display: none;">
+    <div class="admin-header">
+      <h1>Управление новостями</h1>
+      <button id="logout-btn" class="btn btn-secondary">Выход</button>
+    </div>
+
+    <section class="admin-section">
+      <h2>Добавить новую новость</h2>
+      <form id="news-form" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="news-title">Заголовок:</label>
+            <input type="text" id="news-title" required placeholder="Введите заголовок новости">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="news-text">Текст новости:</label>
+            <textarea id="news-text" rows="5" required placeholder="Введите текст новости"></textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="news-category">Категория:</label>
+            <input type="text" id="news-category" placeholder="Например: Инвестиции, Инфраструктура">
+          </div>
+          <div class="form-group">
+            <label for="news-date">Дата:</label>
+            <input type="date" id="news-date" required>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="news-image">Изображение (для баннера и новости):</label>
+            <input type="file" id="news-image" accept="image/*">
+            <small>Рекомендуемый размер: 800x400px. Изображение сохранится в памяти браузера.</small>
+            <div id="image-preview" class="image-preview"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Добавить новость</button>
+          <button type="reset" class="btn btn-secondary">Очистить</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-section">
+      <h2>Управление новостями (<span id="news-count">0</span>)</h2>
+      
+      <div class="admin-controls">
+        <button id="export-btn" class="btn btn-secondary">📥 Экспортировать JSON</button>
+        <button id="sync-btn" class="btn btn-secondary">🔄 Синхронизировать</button>
+      </div>
+
+      <div id="news-manager" class="news-manager">
+        <p class="loading">Загрузка новостей...</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© SEZ TURAN</p>
+  <div class="footer-social">
+    <a href="https://api.whatsapp.com/send/?phone=77029994427" target="_blank" title="WhatsApp">
+      <img src="assets/img/whatsapp.svg" alt="WhatsApp" style="width: 24px; height: 24px;">
+    </a>
+  </div>
+  <p style="font-size: 12px; color: var(--text-light); margin-top: 20px;">Created by GABA KURBANOV</p>
+</footer>
+
+</body>
+</html>

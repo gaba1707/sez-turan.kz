@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тест Админ-панели</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    .box { border: 1px solid #ccc; padding: 20px; margin: 10px 0; border-radius: 8px; }
+    .success { background: #d4edda; color: #155724; }
+    .error { background: #f8d7da; color: #721c24; }
+    .info { background: #d1ecf1; color: #0c5460; }
+  </style>
+</head>
+<body>
+
+<h1>🧪 Тест Админ-панели</h1>
+
+<div class="box info">
+  <h2>1️⃣ Проверка загрузки скриптов</h2>
+  <p id="admin-js">⏳ Проверка admin.js...</p>
+  <p id="menu-js">⏳ Проверка menu.js...</p>
+  <p id="lang-js">⏳ Проверка lang.js...</p>
+</div>
+
+<div class="box info">
+  <h2>2️⃣ Проверка инициализации</h2>
+  <p id="admin-init">⏳ Ожидание инициализации AdminPanel...</p>
+  <p id="dom-ready">⏳ Ожидание DOMContentLoaded...</p>
+</div>
+
+<div class="box info">
+  <h2>3️⃣ Проверка DOM элементов</h2>
+  <p id="login-form">⏳ Поиск #login-form...</p>
+  <p id="admin-panel">⏳ Поиск #admin-panel...</p>
+</div>
+
+<div class="box info">
+  <h2>4️⃣ Тестирование пароля</h2>
+  <input type="password" id="test-password" placeholder="Введите пароль" value="admin123">
+  <button onclick="testPassword()">Проверить пароль</button>
+  <p id="password-result"></p>
+</div>
+
+<div class="box info">
+  <h2>5️⃣ Ссылки</h2>
+  <ul>
+    <li><a href="admin-news.html">Открыть админ-панель новостей</a></li>
+    <li><a href="index.html">Открыть главную</a></li>
+  </ul>
+</div>
+
+<script>
+// Проверка загрузки скриптов
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('dom-ready').innerHTML = '✅ DOMContentLoaded вызван';
+  
+  // Проверка menu.js
+  if (typeof $ !== 'undefined') {
+    document.getElementById('menu-js').innerHTML = '✅ menu.js загружен';
+  } else {
+    document.getElementById('menu-js').innerHTML = '❌ menu.js не загружен';
+  }
+  
+  // Проверка dom элементов
+  if (document.getElementById('login-form')) {
+    document.getElementById('login-form').innerHTML = '✅ Найден #login-form (на странице админ-панели)';
+  } else {
+    document.getElementById('login-form').innerHTML = '⚠️ #login-form не найден (на этой странице это нормально)';
+  }
+  
+  if (document.getElementById('admin-panel')) {
+    document.getElementById('admin-panel').innerHTML = '✅ Найден #admin-panel';
+  } else {
+    document.getElementById('admin-panel').innerHTML = '⚠️ #admin-panel не найден';
+  }
+});
+
+function testPassword() {
+  const pwd = document.getElementById('test-password').value;
+  const result = document.getElementById('password-result');
+  
+  if (pwd === 'admin123') {
+    result.innerHTML = '✅ Пароль правильный!';
+    result.style.color = 'green';
+  } else {
+    result.innerHTML = '❌ Неверный пароль. Правильный: admin123';
+    result.style.color = 'red';
+  }
+}
+
+// Проверка админ скрипта
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof AdminPanel !== 'undefined') {
+    document.getElementById('admin-init').innerHTML = '✅ Класс AdminPanel определён';
+    
+    if (typeof adminPanel !== 'undefined') {
+      document.getElementById('admin-init').innerHTML += ' и инициализирован ✅';
+    } else {
+      document.getElementById('admin-init').innerHTML += ' но НЕ инициализирован ❌';
+    }
+  } else {
+    document.getElementById('admin-init').innerHTML = '❌ Класс AdminPanel не определён - admin.js не загружен!';
+  }
+});
+
+console.log('=== ТЕСТ АДМИН-ПАНЕЛИ ===');
+console.log('Если вы видите эти сообщения - браузер работает нормально');
+console.log('Откройте консоль браузера (F12) для более подробной диагностики');
+</script>
+
+</body>
+</html>
